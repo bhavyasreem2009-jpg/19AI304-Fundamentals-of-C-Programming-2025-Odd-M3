@@ -65,6 +65,7 @@ int main() {
 
 # Output:
 Enter a decimal number: 13
+
 Binary equivalent: 1101
 
 # Result: 
@@ -259,6 +260,7 @@ int main() {
 }
 # Output:
 Enter a string: Hello World
+
 Reversed string: dlroW olleH
 
 # Result: 
@@ -327,8 +329,11 @@ int main() {
 # Output:
 
 Enter a string: banana
+
 'b' : 1
+
 'a' : 3
+
 'n' : 2
 
 # Result: 
@@ -430,6 +435,7 @@ int main() {
 
 # Output:
 Enter a string: this is a test and this is only a test
+
 String with unique words: this is a test and only
 
 
