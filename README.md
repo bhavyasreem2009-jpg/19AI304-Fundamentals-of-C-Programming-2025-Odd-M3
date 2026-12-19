@@ -28,7 +28,45 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+
+#include <stdio.h>
+
+int main() {
+    int num, rem;
+    int binary[32];
+    int i = 0, k;
+
+    printf("Enter a decimal number: ");
+    if (scanf("%d", &num) != 1 || num < 0) {
+        printf("Invalid input. Please enter a non-negative integer.\n");
+        return 1;
+    }
+
+    if (num == 0) {
+        printf("Binary equivalent: 0\n");
+        return 0;
+    }
+
+    while (num > 0) {
+        rem = num % 2;
+        binary[i] = rem;
+        i++;
+        num = num / 2;
+    }
+
+    printf("Binary equivalent: ");
+    for (k = i - 1; k >= 0; k--) {
+        printf("%d", binary[k]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+Enter a decimal number: 13
+Binary equivalent: 1101
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +105,96 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+#define MAX_SIZE 50
+
+int main() {
+    int i, j, k, m;
+    int min, max;
+    int pos[2][2];
+    int matrix[MAX_SIZE][MAX_SIZE];
+    int found = 0;
+
+    printf("Enter the order of the square matrix (m): ");
+    if (scanf("%d", &m) != 1 || m <= 0 || m > MAX_SIZE) {
+        printf("Invalid matrix size.\n");
+        return 1;
+    }
+
+    printf("Enter the elements of the %d x %d matrix:\n", m, m);
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < m; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    printf("\nMatrix:\n");
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < m; j++) {
+            printf("%d ", matrix[i][j]);
+        }
+        printf("\n");
+    }
+
+    for (i = 0; i < m; i++) {
+        min = matrix[i][0];
+        pos[0][0] = i;
+        pos[0][1] = 0;
+
+        for (j = 1; j < m; j++) {
+            if (matrix[i][j] < min) {
+                min = matrix[i][j];
+                pos[0][0] = i;
+                pos[0][1] = j;
+            }
+        }
+
+        j = pos[0][1];
+
+        max = matrix[0][j];
+        pos[1][0] = 0;
+        pos[1][1] = j;
+
+        for (k = 1; k < m; k++) {
+            if (matrix[k][j] > max) {
+                max = matrix[k][j];
+                pos[1][0] = k;
+                pos[1][1] = j;
+            }
+        }
+
+        if (min == max && pos[0][0] == pos[1][0] && pos[0][1] == pos[1][1]) {
+            printf("\nSaddle point found: %d at position (%d, %d)\n", min, pos[0][0], pos[0][1]);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("\nNo saddle point found in the matrix.\n");
+    }
+
+    return 0;
+}
+# Output
+Enter the order of the square matrix (m): 3
+
+Enter the elements of the 3 x 3 matrix:
+1 2 3
+
+4 5 6
+
+7 8 9
+
+Matrix:
+1 2 3
+
+4 5 6
+
+7 8 9
+
+Saddle point found: 7 at position (2, 0)
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +228,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+
+#define MAX_LEN 100
+
+int main() {
+    char s[MAX_LEN], d[MAX_LEN];
+    int i = 0, j = 0, len = 0;
+
+    printf("Enter a string: ");
+    if (scanf("%99[^\n]", s) != 1) {
+        s[0] = '\0';
+    }
+
+    while (s[len] != '\0') {
+        len++;
+    }
+
+    j = 0;
+    for (i = len - 1; i >= 0; i--) {
+        d[j] = s[i];
+        j++;
+    }
+
+    d[j] = '\0';
+
+    printf("Reversed string: %s\n", d);
+
+    return 0;
+}
 # Output:
+Enter a string: Hello World
+Reversed string: dlroW olleH
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +294,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s[100];
+    int visited[256] = {0};
+    int i, j, n, count;
+
+    printf("Enter a string: ");
+    if (scanf("%99[^\n]", s) != 1) {
+        s[0] = '\0';
+    }
+
+    n = (int)strlen(s);
+
+    for (i = 0; i < n; i++) {
+        if (visited[(unsigned char)s[i]] == 0) {
+            count = 0;
+            for (j = 0; j < n; j++) {
+                if (s[j] == s[i]) {
+                    count++;
+                }
+            }
+            printf("'%c' : %d\n", s[i], count);
+            visited[(unsigned char)s[i]] = 1;
+        }
+    }
+
+    return 0;
+}
 # Output:
+
+Enter a string: banana
+'b' : 1
+'a' : 3
+'n' : 2
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +364,136 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_STR 200
+#define MAX_WORDS 100
+#define MAX_WORD_LEN 50
+
+int main() {
+    char str[MAX_STR];
+    char words[MAX_WORDS][MAX_WORD_LEN];
+    int i = 0, j = 0, k = 0, word_count = 0;
+    int first = 1;
+
+    printf("Enter a string: ");
+    if (scanf("%199[^\n]", str) != 1) {
+        str[0] = '\0';
+    }
+
+    while (str[i] != '\0') {
+        if (str[i] == ' ') {
+            if (j > 0) {
+                words[word_count][j] = '\0';
+                word_count++;
+                j = 0;
+            }
+        } else {
+            if (j < MAX_WORD_LEN - 1 && word_count < MAX_WORDS) {
+                words[word_count][j] = str[i];
+                j++;
+            }
+        }
+        i++;
+    }
+
+    if (j > 0 && word_count < MAX_WORDS) {
+        words[word_count][j] = '\0';
+        word_count++;
+    }
+
+    for (i = 0; i < word_count; i++) {
+        if (words[i][0] != '\0') {
+            for (k = i + 1; k < word_count; k++) {
+                if (words[k][0] != '\0' && strcmp(words[i], words[k]) == 0) {
+                    words[k][0] = '\0';
+                }
+            }
+        }
+    }
+
+    printf("String with unique words: ");
+    for (i = 0; i < word_count; i++) {
+        if (words[i][0] != '\0') {
+            if (!first) {
+                printf(" ");
+            }
+            printf("%s", words[i]);
+            first = 0;
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_STR 200
+#define MAX_WORDS 100
+#define MAX_WORD_LEN 50
+
+int main() {
+    char str[MAX_STR];
+    char words[MAX_WORDS][MAX_WORD_LEN];
+    int i = 0, j = 0, k = 0, word_count = 0;
+    int first = 1;
+
+    printf("Enter a string: ");
+    if (scanf("%199[^\n]", str) != 1) {
+        str[0] = '\0';
+    }
+
+    while (str[i] != '\0') {
+        if (str[i] == ' ') {
+            if (j > 0) {
+                words[word_count][j] = '\0';
+                word_count++;
+                j = 0;
+            }
+        } else {
+            if (j < MAX_WORD_LEN - 1 && word_count < MAX_WORDS) {
+                words[word_count][j] = str[i];
+                j++;
+            }
+        }
+        i++;
+    }
+
+    if (j > 0 && word_count < MAX_WORDS) {
+        words[word_count][j] = '\0';
+        word_count++;
+    }
+
+    for (i = 0; i < word_count; i++) {
+        if (words[i][0] != '\0') {
+            for (k = i + 1; k < word_count; k++) {
+                if (words[k][0] != '\0' && strcmp(words[i], words[k]) == 0) {
+                    words[k][0] = '\0';
+                }
+            }
+        }
+    }
+
+    printf("String with unique words: ");
+    for (i = 0; i < word_count; i++) {
+        if (words[i][0] != '\0') {
+            if (!first) {
+                printf(" ");
+            }
+            printf("%s", words[i]);
+            first = 0;
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
