@@ -429,69 +429,8 @@ int main() {
 }
 
 # Output:
-#include <stdio.h>
-#include <string.h>
-
-#define MAX_STR 200
-#define MAX_WORDS 100
-#define MAX_WORD_LEN 50
-
-int main() {
-    char str[MAX_STR];
-    char words[MAX_WORDS][MAX_WORD_LEN];
-    int i = 0, j = 0, k = 0, word_count = 0;
-    int first = 1;
-
-    printf("Enter a string: ");
-    if (scanf("%199[^\n]", str) != 1) {
-        str[0] = '\0';
-    }
-
-    while (str[i] != '\0') {
-        if (str[i] == ' ') {
-            if (j > 0) {
-                words[word_count][j] = '\0';
-                word_count++;
-                j = 0;
-            }
-        } else {
-            if (j < MAX_WORD_LEN - 1 && word_count < MAX_WORDS) {
-                words[word_count][j] = str[i];
-                j++;
-            }
-        }
-        i++;
-    }
-
-    if (j > 0 && word_count < MAX_WORDS) {
-        words[word_count][j] = '\0';
-        word_count++;
-    }
-
-    for (i = 0; i < word_count; i++) {
-        if (words[i][0] != '\0') {
-            for (k = i + 1; k < word_count; k++) {
-                if (words[k][0] != '\0' && strcmp(words[i], words[k]) == 0) {
-                    words[k][0] = '\0';
-                }
-            }
-        }
-    }
-
-    printf("String with unique words: ");
-    for (i = 0; i < word_count; i++) {
-        if (words[i][0] != '\0') {
-            if (!first) {
-                printf(" ");
-            }
-            printf("%s", words[i]);
-            first = 0;
-        }
-    }
-    printf("\n");
-
-    return 0;
-}
+Enter a string: this is a test and this is only a test
+String with unique words: this is a test and only
 
 
 # Result: 
